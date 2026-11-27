@@ -6,10 +6,11 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # 1a) Force HTTPS. HTTP_X_FORWARDED_PROTO covers hosts that terminate TLS at a CDN edge.
-  RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  RewriteRule ^(.*)$ https://exera.mu/$1 [R=301,L]
+  # 1a) HTTPS is enforced by the host, not here. A force-HTTPS rule in .htaccess
+  #     redirects forever when the CDN terminates TLS and forwards plain HTTP to
+  #     origin without X-Forwarded-Proto, which would take the whole site down.
+  #     Use hPanel's "Force HTTPS" toggle instead. The HSTS header below covers
+  #     repeat visitors once they have arrived over HTTPS once.
 
   # 1b) Force the apex host: www.exera.mu -> exera.mu
   RewriteCond %{HTTP_HOST} ^www\.exera\.mu$ [NC]
