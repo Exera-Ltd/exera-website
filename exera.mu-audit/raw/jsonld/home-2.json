@@ -1,0 +1,21 @@
+
+    {
+        "@context": "https://schema.org", "@type": "Service",
+        "serviceType": "Custom software development",
+        "name": "Tailor-made software development in Mauritius",
+        "provider": { "@id": "https://exera.mu/#organization" },
+        "areaServed": ["Mauritius", "India", "United States", "France", "Switzerland", "Thailand", "Turkey", "China"],
+        "description": "Bespoke software built around your workflow, engineered in Mauritius and run on green servers.",
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog", "name": "Exera Services",
+            "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Software Development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Application Development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile App Development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "System Integration" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software Maintenance & Support" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Technology Consulting" } }
+            ]
+        }
+    }
+    

@@ -1,0 +1,24 @@
+
+    {
+        "@context": "https://schema.org", "@type": "AboutPage",
+        "url": "https://exera.mu/team.html",
+        "name": "Meet the Founders of Exera",
+        "about": { "@id": "https://exera.mu/#organization" },
+        "mainEntity": [
+            {
+                "@type": "Person", "@id": "https://exera.mu/team.html#bilaal",
+                "name": "Bilaal Abdel Hassan", "jobTitle": "Co-Founder & Senior Developer",
+                "worksFor": { "@id": "https://exera.mu/#organization" },
+                "nationality": "Mauritian",
+                "description": "Co-founder of Exera and the architect of EXRP. A self-taught developer who learned business from the ground up before building software for Mauritian SMEs."
+            },
+            {
+                "@type": "Person", "@id": "https://exera.mu/team.html#naailah",
+                "name": "Naailah Aadilah Gunglee", "jobTitle": "Co-Founder & Chief Business Officer",
+                "worksFor": { "@id": "https://exera.mu/#organization" },
+                "nationality": "Mauritian",
+                "description": "Co-founder and Chief Business Officer of Exera. An educator and environmental advocate who maps client processes in fine detail so the team builds exactly what clients need, leads Exera's educational-inclusion work, and drove its move to green renewable energy and carbon tracking."
+            }
+        ]
+    }
+    
