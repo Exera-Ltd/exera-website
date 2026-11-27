@@ -8,6 +8,28 @@
     <link rel="canonical" href="https://exera.mu/privacy.html">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://exera.mu/privacy.html">
+    <meta property="og:title" content="Privacy Policy | Exera Ltd">
+    <meta property="og:description" content="Privacy Policy for Exera Ltd (exera.mu): how we collect, use and protect your data.">
+    <meta property="og:image" content="https://exera.mu/og-image.png">
+    <meta property="og:site_name" content="Exera Ltd">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy Policy | Exera Ltd">
+    <meta name="twitter:image" content="https://exera.mu/og-image.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org", "@type": "WebPage",
+        "name": "Privacy Policy | Exera Ltd", "url": "https://exera.mu/privacy.html",
+        "description": "Privacy Policy for Exera Ltd (exera.mu): how we collect, use and protect your data.",
+        "inLanguage": "en",
+        "isPartOf": { "@type": "WebSite", "name": "Exera Ltd", "url": "https://exera.mu/" },
+        "publisher": {
+            "@type": "Organization", "@id": "https://exera.mu/#organization",
+            "name": "Exera Ltd", "url": "https://exera.mu/", "logo": "https://exera.mu/logo.webp"
+        }
+    }
+    </script>
     <meta name="theme-color" content="#F6F8F2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +44,10 @@
         nav .wrap { display:flex; align-items:center; justify-content:space-between; }
         nav img { height:36px; }
         nav a.back { text-decoration:none; color:var(--ink-2); font-weight:600; font-size:0.9rem; }
+        nav .navlinks { display:flex; gap:1.25rem; align-items:center; flex-wrap:wrap; }
+        nav .navlinks a { text-decoration:none; color:var(--ink-2); font-weight:600; font-size:0.9rem; }
+        nav .navlinks a:hover { color:var(--ink); }
+        @media (max-width:520px) { nav .navlinks { gap:.85rem; } nav .navlinks a { font-size:.82rem; } }
         .doc { padding:3.5rem 0 4rem; }
         .kicker { font-family:var(--fd); font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--green-d); font-size:0.78rem; margin-bottom:0.6rem; }
         h1 { font-family:var(--fd); font-weight:700; font-size:clamp(2rem,5vw,2.8rem); letter-spacing:-1.2px; line-height:1.05; margin-bottom:0.6rem; }
@@ -33,10 +59,12 @@
         footer { border-top:1px solid var(--line); padding:2rem 0; }
         footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--muted); }
         footer a { color:var(--ink-2); text-decoration:none; margin-left:1.2rem; }
-    </style>
+    
+        nav img { width:auto; }
+</style>
 </head>
 <body>
-    <nav><div class="wrap"><a href="/"><img src="logo.webp" alt="Exera Ltd"></a><a class="back" href="/">← Back to Exera</a></div></nav>
+    <nav><div class="wrap"><a href="/"><img src="logo.webp" alt="Exera Ltd" width="249" height="76"></a><div class="navlinks"><a href="/exrp/">EXRP</a><a href="/blog/">Blog</a><a href="/team.html">Team</a><a href="/contact.html">Contact</a></div></div></nav>
     <main class="doc"><div class="wrap">
         <div class="kicker">Legal</div>
         <h1>Privacy <span class="g">Policy</span></h1>
@@ -71,9 +99,9 @@
     </div></main>
     <footer><div class="wrap"><span>© <span id="y"></span> Exera Ltd. Made in Moris &amp; green-hosted.</span><span><a href="/">Home</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></span></div>            <div style="max-width:1240px;margin:1.3rem auto 0;padding:1.2rem 24px 0;border-top:1px solid rgba(12,26,19,0.08);display:flex;align-items:center;justify-content:center;gap:0.7rem;flex-wrap:wrap;font-size:0.82rem;color:#556259;">
                 <span>Powered by</span>
-                <a href="https://exera.mu/?utm_source=exera.mu" target="_blank" rel="noopener" aria-label="Visit Exera (opens in a new tab)" style="display:inline-flex;"><img src="/exera-logo.svg" alt="Exera" style="height:20px;width:auto;display:block;"></a>
+                <a href="https://exera.mu/" rel="noopener" aria-label="Visit the Exera homepage" style="display:inline-flex;"><img src="/exera-logo.svg" alt="Exera" style="height:20px;width:auto;display:block;" width="1536" height="468"></a>
                 <span aria-hidden="true" style="opacity:0.35;">|</span>
-                <img src="/made-in-moris.svg" alt="Made in Moris" style="height:30px;width:auto;display:block;">
+                <img src="/made-in-moris.svg" alt="Made in Moris" style="height:30px;width:auto;display:block;" width="1024" height="1024">
                 <span>A Made in Moris Initiative</span>
             </div>
         </footer>

@@ -38,13 +38,31 @@ Businesses across Mauritius and beyond, including Vallé Advenature Park, Manjoo
 - 10+ years of combined experience (founders, across companies & countries)
 - 40+ businesses served
 - 8+ countries reached (Mauritius, India, United States, France, Switzerland, Thailand, Turkey, China)
-- 5.0 average client rating
+
+## Frequently asked questions
+
+**What does Exera Ltd do?** Exera builds tailor-made software for businesses: custom apps, web applications, mobile apps, system integration, maintenance and consulting, plus EXRP, a cloud-based ERP. We come on site, learn how you work, and build software around your exact workflow.
+
+**Where is Exera based?** Exera Ltd is based at IconEbene, Ebene, Mauritius, and was founded in 2021. We have served clients in 8+ countries including India, the United States, France, Switzerland, Thailand, Turkey and China.
+
+**What is EXRP?** EXRP is Exera's cloud-based ERP for startups and SMEs. It offers unlimited invoices, products, customers and transactions, fixed pricing with no hidden fees, and is fully MRA E-Invoicing compliant.
+
+**Is EXRP MRA e-invoicing compliant?** Yes. EXRP is fully MRA E-Invoicing compliant and Exera is a registered EBS solution provider, so your invoices meet Mauritius Revenue Authority requirements.
+
+**Does Exera build POS systems for shops in Mauritius?** Yes. EXRP includes a point-of-sale module used by retail shops, and Exera also builds custom POS and inventory systems tailored to each business, from retail and food to optics and pharmacies.
+
+**Is Exera's software Made in Moris certified?** Yes. Every product carries the Made in Moris label, certifying at least 80% local production, verified by SGS. Exera was named a Sustainability Champion in its Made in Moris cohort in 2025.
+
+**How much does custom software or EXRP cost?** EXRP uses fixed, transparent pricing with no hidden fees. Custom software is quoted per project after we understand your needs. Contact us on WhatsApp at +230 5944 0110 for a free quote.
 
 ## Contact
 
 - WhatsApp / Phone: +230 5944 0110 (fastest reply)
+- Opening hours: Monday to Friday, 09:00 to 17:00 (GMT+4)
 - Email: info@exera.mu
 - Company: Exera Ltd, IconEbene, Ebene, Mauritius
 - Website: https://exera.mu
 
 *Stay Low, Stay Humble.*
+
+*Last updated: 2026-11-27*

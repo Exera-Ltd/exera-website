@@ -8,7 +8,7 @@
 
     <title>EXRP | Cloud-Based ERP for Mauritian Businesses · Made in Moris</title>
     <meta name="title" content="EXRP | Cloud-Based ERP for Mauritian Businesses">
-    <meta name="description" content="EXRP is a cloud-based ERP for startups and SMEs. Unlimited invoices, products & transactions, fixed pricing, MRA E-Invoicing compliant, green-hosted and Made in Moris certified.">
+    <meta name="description" content="EXRP is a cloud ERP for Mauritian startups and SMEs: unlimited invoices, products and transactions, fixed pricing and MRA E-Invoicing compliant.">
     <meta name="keywords" content="EXRP, ERP mauritius, cloud ERP, POS mauritius, MRA e-invoicing, invoicing software, inventory, SME software, made in moris">
     <meta name="author" content="Exera Ltd">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -35,17 +35,16 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "EXRP",
-        "alternateName": "EXRP Cloud ERP",
+        "@id": "https://exera.mu/exrp/#exrp",
+        "alternateName": ["EXRP Cloud ERP", "EXRP ERP"],
         "operatingSystem": "Web, iOS, Android", "applicationCategory": "BusinessApplication",
         "url": "https://exera.mu/exrp/",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MUR" },
-        "provider": { "@type": "Organization", "name": "Exera Ltd", "url": "https://exera.mu" },
-        "description": "Cloud-based ERP for startups and SMEs. Unlimited invoices, products & transactions. MRA E-Invoicing compliant. Made in Moris certified.",
-        "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "bestRating": "5", "ratingCount": "3" },
-        "review": [
-            { "@type": "Review", "author": { "@type": "Person", "name": "Muhammad Siddick" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "We switched from Salesforce to EXRP and cut our expenses nearly in half, with far more flexibility." },
-            { "@type": "Review", "author": { "@type": "Organization", "name": "The Beauty Hub" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Implementing EXRP has greatly enhanced our operations. It streamlines processes and reduces costs considerably." }
-        ]
+        "provider": {
+            "@type": "Organization", "@id": "https://exera.mu/#organization",
+            "name": "Exera Ltd", "url": "https://exera.mu/",
+            "logo": "https://exera.mu/logo.webp"
+        },
+        "description": "Cloud-based ERP for startups and SMEs. Unlimited invoices, products & transactions. MRA E-Invoicing compliant. Made in Moris certified."
     }
     </script>
 
@@ -365,7 +364,9 @@
         @media (max-width: 420px) { .wrap { padding: 0 18px; } .modules { grid-template-columns: 1fr; } .providers { grid-template-columns: 1fr; } }
 
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .01ms !important; } html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; filter: none; } .cursor-ring { display: none; } }
-    </style>
+    
+        .nav-logo, .foot img, .chip img, .t-mim img, .comp-card img { width: auto; }
+</style>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -384,7 +385,7 @@
 
     <nav id="nav">
         <div class="nav-in">
-            <a href="../" aria-label="Exera home"><img src="../logo.webp" alt="Exera Ltd" class="nav-logo"></a>
+            <a href="../" aria-label="Exera home"><img src="../logo.webp" alt="Exera Ltd" class="nav-logo" width="249" height="76"></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../">Home</a></li>
                 <li><a href="#features">Features</a></li>
@@ -405,7 +406,7 @@
             <div class="wrap">
                 <div class="hero2">
                     <div class="badge-row reveal">
-                        <span class="chip"><img src="../mim.png" alt="">Made in Moris Certified</span>
+                        <span class="chip"><img src="../mim.png" alt="" width="330" height="330">Made in Moris Certified</span>
                         <span class="chip"><span class="g"></span>Green-hosted &amp; MRA Compliant</span>
                     </div>
                     <div class="hero-kicker reveal">Operate your business in the cloud</div>
@@ -535,7 +536,7 @@
                 <div class="why">
                     <div class="reveal">
                         <div class="kicker">Local advantage</div>
-                        <h3>Why choose <span class="grad-text">EXRP</span> over the big names?</h3>
+                        <h2 class="h2">Why choose <span class="grad-text">EXRP</span> over the big names?</h2>
                         <p>SAP, Oracle, Odoo, Salesforce and Microsoft Dynamics bring worldwide wisdom. EXRP brings a local flavour that's just right for Mauritian businesses.</p>
                         <p>Running a small business is your gig, not a corporate giant's. Let us handle the nitty-gritty while you focus on blossoming and booming.</p>
                         <div class="vs-list"><span class="vs">vs SAP</span><span class="vs">vs Oracle</span><span class="vs">vs Odoo</span><span class="vs">vs Salesforce</span><span class="vs">vs Dynamics</span></div>
@@ -704,7 +705,7 @@
                     <p class="lead">We take security and compliance seriously.</p>
                 </div>
                 <div class="grid-4">
-                    <div class="glass comp-card reveal" data-hot><div class="ic"><img src="../mim.png" alt="Made in Moris"></div><h3>Made in Moris</h3><p>Quality-certified Mauritian product</p></div>
+                    <div class="glass comp-card reveal" data-hot><div class="ic"><img src="../mim.png" alt="Made in Moris" width="330" height="330"></div><h3>Made in Moris</h3><p>Quality-certified Mauritian product</p></div>
                     <div class="glass comp-card reveal" data-hot><div class="ic blue"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h3>MRA Compliant</h3><p>Registered EBS solution provider</p></div>
                     <div class="glass comp-card reveal" data-hot><div class="ic green"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>DPO Registered</h3><p>Data Protection Act compliant</p></div>
                     <div class="glass comp-card reveal" data-hot><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><h3>Secure &amp; Encrypted</h3><p>Enterprise-grade security</p></div>
@@ -743,10 +744,10 @@
                     <p class="lead">Join the growing list of Mauritian businesses who chose EXRP.</p>
                 </div>
                 <div class="logos reveal">
-                    <div class="lg-box"><img src="../clients/kler-optics.png" alt="Kler Optics" loading="lazy"></div>
-                    <div class="lg-box"><img src="../clients/abus-tackle.png" alt="Abu's Tackle" loading="lazy"></div>
-                    <div class="lg-box"><img src="../clients/zariya.png" alt="Zariya" loading="lazy"></div>
-                    <div class="lg-box"><img src="../clients/alfarglobal.webp" alt="Alfar Global" loading="lazy"></div>
+                    <div class="lg-box"><img src="../clients/kler-optics.png" alt="Kler Optics" loading="lazy" width="181" height="116"></div>
+                    <div class="lg-box"><img src="../clients/abus-tackle.png" alt="Abu's Tackle" loading="lazy" width="218" height="116"></div>
+                    <div class="lg-box"><img src="../clients/zariya.png" alt="Zariya" loading="lazy" width="241" height="116"></div>
+                    <div class="lg-box"><img src="../clients/alfarglobal.webp" alt="Alfar Global" loading="lazy" width="305" height="116"></div>
                 </div>
                 <p class="more reveal">...among many others</p>
             </div>
@@ -769,7 +770,7 @@
 
     <footer>
         <div class="wrap foot">
-            <img src="../logo.webp" alt="Exera Ltd" loading="lazy">
+            <img src="../logo.webp" alt="Exera Ltd" loading="lazy" width="249" height="76">
             <p class="ft">EXRP by Exera Ltd · <em>Stay Low, Stay Humble</em></p>
             <div class="foot-links">
                 <a href="../">Back to Exera</a>
@@ -779,9 +780,9 @@
         </div>
                 <div style="max-width:1240px;margin:1.3rem auto 0;padding:1.2rem 24px 0;border-top:1px solid rgba(12,26,19,0.08);display:flex;align-items:center;justify-content:center;gap:0.7rem;flex-wrap:wrap;font-size:0.82rem;color:#556259;">
                 <span>Powered by</span>
-                <a href="https://exera.mu/?utm_source=exera.mu" target="_blank" rel="noopener" aria-label="Visit Exera (opens in a new tab)" style="display:inline-flex;"><img src="/exera-logo.svg" alt="Exera" style="height:20px;width:auto;display:block;"></a>
+                <a href="https://exera.mu/" rel="noopener" aria-label="Visit the Exera homepage" style="display:inline-flex;"><img src="/exera-logo.svg" alt="Exera" style="height:20px;width:auto;display:block;" width="1536" height="468"></a>
                 <span aria-hidden="true" style="opacity:0.35;">|</span>
-                <img src="/made-in-moris.svg" alt="Made in Moris" style="height:30px;width:auto;display:block;">
+                <img src="/made-in-moris.svg" alt="Made in Moris" style="height:30px;width:auto;display:block;" width="1024" height="1024">
                 <span>A Made in Moris Initiative</span>
             </div>
         </footer>
