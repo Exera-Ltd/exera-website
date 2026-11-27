@@ -1,37 +1,74 @@
-# Agent-readiness headers for Apache hosts.
+# Apache / LiteSpeed configuration for exera.mu.
 # Every directive is wrapped in <IfModule> so a host missing a module
 # simply skips it instead of erroring. Ignored entirely on non-Apache hosts.
 
-# 1) Advertise the llms.txt and the Markdown alternate via an RFC 8288 Link header.
-<IfModule mod_headers.c>
-  Header set Link "</llms.txt>; rel=\"llms-txt\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
-  Header append Vary Accept
+# 1) Canonical host and URL.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1a) HTTPS is enforced by the host, not here. A force-HTTPS rule in .htaccess
+  #     redirects forever when the CDN terminates TLS and forwards plain HTTP to
+  #     origin without X-Forwarded-Proto, which would take the whole site down.
+  #     Use hPanel's "Force HTTPS" toggle instead. The HSTS header below covers
+  #     repeat visitors once they have arrived over HTTPS once.
+
+  # 1b) Force the apex host: www.exera.mu -> exera.mu
+  RewriteCond %{HTTP_HOST} ^www\.exera\.mu$ [NC]
+  RewriteRule ^(.*)$ https://exera.mu/$1 [R=301,L]
+
+  # 1c) Content negotiation: when an agent requests the homepage with
+  #     "Accept: text/markdown", serve the Markdown representation instead of HTML.
+  #     This must stay ahead of the /index.html redirect below.
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} ^/(index\.html)?$
+  RewriteRule ^(index\.html)?$ /index.md [L]
+
+  # 1d) /index.html -> / (THE_REQUEST so the internal rewrite above is unaffected)
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://exera.mu/ [R=301,L]
 </IfModule>
 
-# 2) Serve .md and related files with the right content types.
+# 2) Advertise the llms.txt and the Markdown alternate via an RFC 8288 Link header.
+#    Unquoted tokens are used deliberately: this host does not unescape \" inside
+#    a Header directive, which previously shipped literal backslashes in the value.
+#    Verify after deploy with:  curl -sSI https://exera.mu/ | grep -i '^link' | od -c
+<IfModule mod_headers.c>
+  Header set Link "</llms.txt>; rel=llms-txt"
+  Header append Vary Accept
+
+  # The Markdown alternate only exists for the homepage, so scope it there.
+  <Files "index.html">
+    Header append Link "</index.md>; rel=alternate; type=text/markdown"
+  </Files>
+</IfModule>
+
+# 3) Serve .md and related files with the right content types.
 <IfModule mod_mime.c>
   AddType text/markdown .md
   AddType application/json .json
 </IfModule>
 
-# 3) Content negotiation: when an agent requests the homepage with
-#    "Accept: text/markdown", serve the Markdown representation instead of HTML.
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
-  RewriteCond %{REQUEST_URI} ^/(index\.html)?$
-  RewriteRule ^(index\.html)?$ /index.md [L]
+# 4) Security headers.
+<IfModule mod_headers.c>
+  # HSTS without includeSubDomains: other exera.mu subdomains are not audited here.
+  # Add "; preload" only after confirming the HTTP and www redirects in production.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
-# 4) Custom error page.
+# 5) Custom error page.
 ErrorDocument 404 /404.html
 
-# 4b) Redirect old/retired URLs to their new home (301, keeps link equity).
+# 5b) Redirect old/retired URLs to their new home (301, keeps link equity).
 <IfModule mod_alias.c>
   Redirect 301 /exrp.html /exrp/
 </IfModule>
 
-# 5) Light caching for static assets (helps Core Web Vitals / repeat visits).
+# 6) Caching. Static assets are immutable in practice; HTML is short-lived so the
+#    CDN can serve it from edge instead of hitting origin on every request.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/webp "access plus 1 month"
@@ -41,3 +78,14 @@ ErrorDocument 404 /404.html
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"
 </IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=600, stale-while-revalidate=86400"
+  </FilesMatch>
+</IfModule>
+
+# 7) Deny editor metadata, Windows Zone.Identifier streams and host config files.
+<FilesMatch "(:Zone\.Identifier$|^\.|^_headers$)">
+  Require all denied
+</FilesMatch>

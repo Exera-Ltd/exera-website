@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | Exera Ltd</title>
+    <title>Contact Exera Ltd | Software Company in Ebene, Mauritius</title>
     <meta name="description" content="Contact Exera Ltd. WhatsApp or call +230 5944 0110, email info@exera.mu. Based at IconEbene, Ebene, Mauritius. Fastest reply on WhatsApp.">
     <link rel="canonical" href="https://exera.mu/contact.html">
     <link rel="icon" type="image/png" href="favicon.png">
@@ -41,6 +41,10 @@
         nav .wrap { display:flex; align-items:center; justify-content:space-between; }
         nav img { height:36px; }
         nav a.back { text-decoration:none; color:var(--ink-2); font-weight:600; font-size:0.9rem; }
+        nav .navlinks { display:flex; gap:1.25rem; align-items:center; flex-wrap:wrap; }
+        nav .navlinks a { text-decoration:none; color:var(--ink-2); font-weight:600; font-size:0.9rem; }
+        nav .navlinks a:hover { color:var(--ink); }
+        @media (max-width:520px) { nav .navlinks { gap:.85rem; } nav .navlinks a { font-size:.82rem; } }
         .doc { padding:3.5rem 0 4rem; }
         .kicker { font-family:var(--fd); font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--green-d); font-size:0.78rem; margin-bottom:0.6rem; }
         h1 { font-family:var(--fd); font-weight:700; font-size:clamp(2rem,5vw,3rem); letter-spacing:-1.2px; line-height:1.05; margin-bottom:0.8rem; }
@@ -49,6 +53,7 @@
         .methods { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:2rem; }
         .cm { display:flex; align-items:center; gap:1rem; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.2rem; text-decoration:none; color:var(--ink); box-shadow:var(--shadow-sm); transition:transform .2s, border-color .2s; }
         .cm:hover { transform:translateY(-3px); border-color:var(--green); }
+        .hours-note { margin:1.4rem 0 0; color:var(--ink-2); font-size:0.92rem; line-height:1.6; }
         .cm .i { width:44px; height:44px; border-radius:12px; background:var(--mint); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
         .cm .i svg { width:21px; height:21px; fill:var(--green-d); }
         .cm b { font-family:var(--fd); font-weight:600; font-size:0.96rem; display:block; }
@@ -59,7 +64,9 @@
         footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--muted); }
         footer a { color:var(--ink-2); text-decoration:none; margin-left:1.2rem; }
         @media (max-width:560px){ .methods{ grid-template-columns:1fr; } }
-    </style>
+    
+        nav img { width:auto; }
+</style>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -71,7 +78,7 @@
     </script>
 </head>
 <body>
-    <nav><div class="wrap"><a href="/"><img src="logo.webp" alt="Exera Ltd"></a><a class="back" href="/">← Back to Exera</a></div></nav>
+    <nav><div class="wrap"><a href="/"><img src="logo.webp" alt="Exera Ltd" width="249" height="76"></a><div class="navlinks"><a href="/exrp/">EXRP</a><a href="/blog/">Blog</a><a href="/team.html">Team</a><a href="/contact.html">Contact</a></div></div></nav>
     <main class="doc"><div class="wrap">
         <div class="kicker">Get in touch</div>
         <h1>Contact <span class="g">Exera</span></h1>
@@ -90,11 +97,17 @@
                 <span class="i"><svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></span>
                 <div><b>Call</b><span>+230 5944 0110</span></div>
             </a>
-            <div class="cm" style="cursor:default">
+            <a class="cm" href="https://maps.google.com/?q=IconEbene,+Ebene,+Mauritius" target="_blank" rel="noopener">
                 <span class="i"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg></span>
-                <div><b>Office</b><span>IconEbene, Ebene, Mauritius</span></div>
+                <div><b>Office</b><span>IconEbene, Ebene, Mauritius &middot; get directions</span></div>
+            </a>
+            <div class="cm" style="cursor:default">
+                <span class="i"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm1-13h-2v6l5 3 1-1.6-4-2.4V7z"/></svg></span>
+                <div><b>Opening hours</b><span>Monday to Friday, 09:00 to 17:00 (Mauritius time, GMT+4)</span></div>
             </div>
         </div>
+
+        <p class="hours-note">Outside those hours, WhatsApp is still the fastest way to reach us and we usually reply the same day.</p>
 
         <a class="cta" href="/#contact">Start your project
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -102,9 +115,9 @@
     </div></main>
     <footer><div class="wrap"><span>© <span id="y"></span> Exera Ltd. Made in Moris &amp; green-hosted.</span><span><a href="/">Home</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></span></div>            <div style="max-width:1240px;margin:1.3rem auto 0;padding:1.2rem 24px 0;border-top:1px solid rgba(12,26,19,0.08);display:flex;align-items:center;justify-content:center;gap:0.7rem;flex-wrap:wrap;font-size:0.82rem;color:#556259;">
                 <span>Powered by</span>
-                <a href="https://exera.mu/?utm_source=exera.mu" target="_blank" rel="noopener" aria-label="Visit Exera (opens in a new tab)" style="display:inline-flex;"><img src="/exera-logo.svg" alt="Exera" style="height:20px;width:auto;display:block;"></a>
+                <a href="https://exera.mu/" rel="noopener" aria-label="Visit the Exera homepage" style="display:inline-flex;"><img src="/exera-logo.svg" alt="Exera" style="height:20px;width:auto;display:block;" width="1536" height="468"></a>
                 <span aria-hidden="true" style="opacity:0.35;">|</span>
-                <img src="/made-in-moris.svg" alt="Made in Moris" style="height:30px;width:auto;display:block;">
+                <img src="/made-in-moris.svg" alt="Made in Moris" style="height:30px;width:auto;display:block;" width="1024" height="1024">
                 <span>A Made in Moris Initiative</span>
             </div>
         </footer>
