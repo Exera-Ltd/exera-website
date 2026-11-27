@@ -1,9 +1,0 @@
-
-    {
-        "@context": "https://schema.org", "@type": "WebSite",
-        "@id": "https://exera.mu/#website",
-        "name": "Exera Ltd", "url": "https://exera.mu",
-        "inLanguage": "en",
-        "publisher": { "@id": "https://exera.mu/#organization" }
-    }
-    
