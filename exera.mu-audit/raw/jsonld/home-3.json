@@ -1,0 +1,16 @@
+
+    {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            { "@type": "Question", "name": "What does Exera Ltd do?", "acceptedAnswer": { "@type": "Answer", "text": "Exera builds tailor-made software for businesses: custom apps, web applications, mobile apps, system integration, maintenance and consulting, plus EXRP, a cloud-based ERP. We come on site, learn how you work, and build software around your exact workflow." } },
+            { "@type": "Question", "name": "Is Exera a good software development company in Mauritius?", "acceptedAnswer": { "@type": "Answer", "text": "Exera is a Mauritian software company trusted by 40+ businesses with a 5.0 average client rating. It is Made in Moris certified and was named a Sustainability Champion in 2025, with a team bringing 10+ years of combined experience across companies and countries." } },
+            { "@type": "Question", "name": "Where is Exera based?", "acceptedAnswer": { "@type": "Answer", "text": "Exera Ltd is based at IconEbene, Ebene, Mauritius (founded 2021), and has served clients in 8+ countries including India, the United States, France, Switzerland, Thailand, Turkey and China." } },
+            { "@type": "Question", "name": "Is Exera's software Made in Moris certified?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every product carries the Made in Moris label, certifying at least 80% local production, verified by SGS. Exera was named a Sustainability Champion in its Made in Moris cohort in 2025." } },
+            { "@type": "Question", "name": "What is EXRP?", "acceptedAnswer": { "@type": "Answer", "text": "EXRP is Exera's cloud-based ERP for startups and SMEs. It offers unlimited invoices, products, customers and transactions, fixed pricing with no hidden fees, and is fully MRA E-Invoicing compliant." } },
+            { "@type": "Question", "name": "Does Exera build POS systems for shops in Mauritius?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. EXRP includes a point-of-sale module used by retail shops, and Exera also builds custom POS and inventory systems tailored to each business, from retail and food to optics and pharmacies." } },
+            { "@type": "Question", "name": "Is EXRP MRA e-invoicing compliant?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. EXRP is fully MRA E-Invoicing compliant and Exera is a registered EBS solution provider, so your invoices meet Mauritius Revenue Authority requirements." } },
+            { "@type": "Question", "name": "How much does custom software or EXRP cost?", "acceptedAnswer": { "@type": "Answer", "text": "EXRP uses fixed, transparent pricing with no hidden fees. Custom software is quoted per project after we understand your needs. Contact us on WhatsApp at +230 5944 0110 for a free quote." } },
+            { "@type": "Question", "name": "How can I contact Exera?", "acceptedAnswer": { "@type": "Answer", "text": "The fastest way is WhatsApp or phone at +230 5944 0110. You can also email info@exera.mu or use the contact page at https://exera.mu/contact.html." } }
+        ]
+    }
+    

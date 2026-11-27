@@ -1,0 +1,3 @@
+# Audit screenshots: ~31 MB of PNGs, regenerable from raw/render-all.json.
+# Kept out of git to avoid bloating the site repo and shipping them to the live host.
+screenshots/

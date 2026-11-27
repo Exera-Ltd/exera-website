@@ -1,0 +1,14 @@
+
+    {
+        "@context": "https://schema.org", "@type": "BlogPosting",
+        "headline": "How Alfar Global replaced Salesforce with EXRP (and cut costs nearly in half)",
+        "description": "A Mauritian cosmetics distributor replaced Salesforce with EXRP, Exera's cloud ERP, cutting software costs nearly in half while gaining the flexibility to build custom features.",
+        "image": "https://exera.mu/og-image.png",
+        "datePublished": "2026-10-30", "dateModified": "2026-10-30",
+        "author": { "@type": "Organization", "name": "Exera Ltd", "url": "https://exera.mu" },
+        "publisher": { "@id": "https://exera.mu/#organization" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://exera.mu/blog/alfar-global-salesforce-to-exrp.html" },
+        "articleSection": "Case Study",
+        "about": { "@type": "SoftwareApplication", "name": "EXRP", "url": "https://exera.mu/exrp/" }
+    }
+    

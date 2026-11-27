@@ -1,0 +1,468 @@
+{
+ "summary": {
+  "health_score": 70,
+  "business_type": "B2B custom software development company (professional service) with a SaaS product (EXRP cloud ERP); hybrid local-Mauritius and international audience",
+  "audit_date": "2026-11-27",
+  "pages_crawled": 9,
+  "top_findings": [
+   "Nine FAQ answers (including the only answer to 'how much does it cost') exist only inside JSON-LD and appear nowhere in the visible page, which breaks Google's structured-data policy and hides the site's most citable content from AI engines",
+   "Self-serving AggregateRating and Review markup on two URLs risks a spammy-structured-data manual action; ratingCount says 3 while 2 reviews are marked up and 10 testimonials are shown",
+   "EXRP SoftwareApplication declares offers.price '0' MUR while the page sells 'fixed pricing', and no price is published anywhere on the site",
+   "No commercial-intent pages exist: six services are marked up in schema but none has a URL, and there is no pricing, comparison or industry page",
+   "www.exera.mu and /index.html both return 200 instead of redirecting, splitting homepage signals three ways",
+   "24 Windows *:Zone.Identifier files plus .vscode/settings.json, _headers and a stray 'honeycomb not fixed.png' are deployed and publicly fetchable"
+  ],
+  "quick_wins": [
+   "Publish the nine FAQ answers as visible page content (the text is already written in the JSON-LD)",
+   "Fix the '7 countries' vs '8+ countries' contradiction in the hero and the unqualified '10+ Years' stat on a company founded in 2021",
+   "Add the www and /index.html 301 redirects in .htaccess",
+   "Delete the Zone.Identifier and stray dev files from the repo and block them in .htaccess",
+   "Remove aggregateRating/review from both SoftwareApplication blocks until a third-party source exists",
+   "Add Cache-Control to HTML responses and the five missing security headers",
+   "Fix the malformed Link header (literal backslashes) in .htaccess line 7",
+   "Re-export the 16 client logos at 2x display size (about 800 KB down to roughly 70 KB)"
+  ],
+  "category_scores": {
+   "Technical SEO": 72,
+   "Content Quality": 66,
+   "On-Page SEO": 74,
+   "Schema / Structured Data": 60,
+   "Performance (CWV)": 88,
+   "AI Search Readiness": 66,
+   "Images": 62
+  },
+  "specialist_subscores": {
+   "E-E-A-T weighted": 66,
+   "AI citation readiness": 58,
+   "GEO readiness": 66,
+   "Technical": 72
+  }
+ },
+ "categories": [
+  {
+   "name": "Technical SEO",
+   "score": 72,
+   "weight": 0.22,
+   "what_works": [
+    "Static server-rendered HTML, no JS dependency for content",
+    "Self-referencing canonicals on all 9 pages",
+    "Valid robots.txt with sitemap declaration and Content-Signal line",
+    "Real 404s return 404; /exrp 301s to /exrp/; no case or trailing-slash duplicates",
+    "gzip and brotli both served; .htaccess and .git/config return 403"
+   ],
+   "findings": [
+    {
+     "title": "www host and /index.html both return 200 instead of 301",
+     "severity": "High",
+     "description": "Three crawlable URLs serve the homepage. Canonicals mitigate but signals can still split.",
+     "recommendation": "Add RewriteCond/RewriteRule 301s in .htaccess ahead of the markdown negotiation rule, using THE_REQUEST for the index.html case."
+    },
+    {
+     "title": "24 Zone.Identifier files and stray dev files deployed publicly",
+     "severity": "High",
+     "description": "EXRP.pdf:Zone.Identifier, .vscode/settings.json, _headers and 'honeycomb not fixed.png' (130 KB) all return 200. EXRP.pdf is a 5.8 MB unlinked public file.",
+     "recommendation": "git rm the junk, add .gitignore entries, and deny the patterns with a FilesMatch block in .htaccess."
+    },
+    {
+     "title": "Five security headers missing",
+     "severity": "Medium",
+     "description": "Only content-security-policy: upgrade-insecure-requests is set. No HSTS, X-Content-Type-Options, Referrer-Policy, X-Frame-Options or Permissions-Policy.",
+     "recommendation": "Add them via mod_headers in .htaccess; add HSTS preload only after the HTTP and www redirects are verified."
+    },
+    {
+     "title": "No Cache-Control on HTML responses",
+     "severity": "Medium",
+     "description": "HTML is served with no cache-control and x-hcdn-cache-status: DYNAMIC, so the CDN never caches a static site. Homepage TTFB measured 549 ms versus 174-255 ms on inner pages.",
+     "recommendation": "Header set Cache-Control \"public, max-age=600, stale-while-revalidate=86400\" for .html."
+    },
+    {
+     "title": "Link response header is malformed",
+     "severity": "Medium",
+     "description": "Served with literal backslashes: rel=\\\"llms-txt\\\". Invalid per RFC 8288, so strict parsers match neither relation.",
+     "recommendation": "Use unquoted tokens in .htaccess line 7 and scope the index.md alternate to the homepage."
+    },
+    {
+     "title": "Indexable orphan client page",
+     "severity": "Medium",
+     "description": "/optimumline/privacy-policy.html returns 200 with no robots meta, no canonical and no description, is in no sitemap and is linked from nowhere.",
+     "recommendation": "Add noindex, or move the page to the client's own domain."
+    },
+    {
+     "title": "Internal links carry a UTM parameter",
+     "severity": "Low",
+     "description": "Every footer links to /?utm_source=exera.mu, creating a parameterised duplicate and overwriting session source in analytics.",
+     "recommendation": "Link to https://exera.mu/ without parameters."
+    },
+    {
+     "title": "HTTP to HTTPS redirect untested",
+     "severity": "Info",
+     "description": "The audit sandbox proxy is HTTPS-only, so port 80 could not be requested.",
+     "recommendation": "Run curl -sI http://exera.mu/ and http://www.exera.mu/ from a normal machine and expect one 301 to https://exera.mu/."
+    }
+   ]
+  },
+  {
+   "name": "Content Quality",
+   "score": 66,
+   "weight": 0.23,
+   "what_works": [
+    "Named founders with a dedicated team page",
+    "16 named clients with logos and 10 named testimonials",
+    "Made in Moris certification, DPO registration, physical address and phone",
+    "Two genuinely useful blog posts with visible publication dates",
+    "A real differentiator stated plainly: on-site discovery, local build, green hosting"
+   ],
+   "findings": [
+    {
+     "title": "Nine FAQ answers exist only in JSON-LD",
+     "severity": "High",
+     "description": "The questions, including 'How much does custom software or EXRP cost?', appear nowhere in the rendered text. Verified by matching every question string against the extracted body text: none present.",
+     "recommendation": "Publish the FAQ as visible content on the homepage or a dedicated page. The copy is already written."
+    },
+    {
+     "title": "Site-wide statistics contradict each other and are unattributed",
+     "severity": "High",
+     "description": "Hero says '40+ businesses across 7 countries' (index.html:607) while seven other places say 8+. '10+ Years of experience' is unqualified on a company founded 2021. Homepage gauges show 99% uptime and an undefined '94% Efficiency' (index.html:1040-1041) while /exrp/ claims a 99.9% SLA (exrp/index.html:596). The '/exrp/' metrics block headed 'NUMBERS DON'T LIE' claims 4.8k+ users across 6 deployed instances for a company citing 40+ businesses, and 1.6M transactions against 11.5k invoices. '302g CO2 offset' (exrp/index.html:624) is implausible by about three orders of magnitude. Its one date, 'Dec 2024', is two years stale.",
+     "recommendation": "Fix 7 to 8. Reconcile the uptime figures. Re-check or remove the users/instances ratio and the 302g figure. Qualify '10+ Years' as combined founder experience. Add 'as of November 2026' and a one-line methodology to the metrics block."
+    },
+    {
+     "title": "No pricing stated anywhere",
+     "severity": "High",
+     "description": "'Fixed pricing' is the core EXRP promise but no price is published, and the schema says the price is 0.",
+     "recommendation": "Publish at least a starting price or a price range; this is the single most-asked buyer question."
+    },
+    {
+     "title": "Six commercial-intent page types do not exist",
+     "severity": "High",
+     "description": "The OfferCatalog markup lists six services with no URLs. There is no pricing page, no comparison page, no industry page and no location page.",
+     "recommendation": "Build service pages first (custom software, web apps, mobile apps, integration, consulting), then pricing, then comparisons."
+    },
+    {
+     "title": "No person-level author byline on blog posts",
+     "severity": "Medium",
+     "description": "Both posts read 'By Exera' and the schema author is the Organization.",
+     "recommendation": "Attribute posts to a named founder with a link to the team page."
+    },
+    {
+     "title": "Team page omits externally verifiable credentials",
+     "severity": "Medium",
+     "description": "No LinkedIn links, qualifications or verifiable history for either founder.",
+     "recommendation": "Add credentials and profile links; this is the cheapest E-E-A-T gain available."
+    },
+    {
+     "title": "Contact page is 73 words; blog hub is 146 words",
+     "severity": "Medium",
+     "description": "Neither carries unique content beyond navigation.",
+     "recommendation": "Add hours, map, directions and a form to contact; add a category intro and more posts to the hub."
+    },
+    {
+     "title": "Keyword-less H1s on the two highest-value pages",
+     "severity": "Medium",
+     "description": "'Software that fits your growth perfectly' and 'Meet EXRP, your hive of productivity' say nothing a searcher types.",
+     "recommendation": "Keep the brand voice but add the category term, for example 'Custom software development in Mauritius'."
+    },
+    {
+     "title": "Meta descriptions over 160 characters on four pages",
+     "severity": "Low",
+     "description": "Lengths run 165-195 characters and will truncate.",
+     "recommendation": "Trim to 150-158 characters, front-loading the differentiator."
+    },
+    {
+     "title": "'As featured in Le D\u00e9fi \u00c9conomie, 2025' is not a link",
+     "severity": "Medium",
+     "description": "The strongest third-party authority signal on the site is an unverifiable sentence with no title, date or URL.",
+     "recommendation": "Link the article, add its title and date, and add it to the Organization schema."
+    },
+    {
+     "title": "Module and section headings spend the strongest structural signal on wordplay",
+     "severity": "Medium",
+     "description": "EXRP modules are named Worker Bee, Honey Maker, Hive Keeper, Collector Bee and so on in the H3 slot, with the functional noun beside them. 'Why choose EXRP over the big names?' (exrp/index.html:538), the site's highest commercial-intent block, is an H3 parented to a feature-card H2.",
+     "recommendation": "Rewrite as 'Collector Bee - Point of Sale', and promote the comparison block to an H2."
+    }
+   ]
+  },
+  {
+   "name": "On-Page SEO",
+   "score": 74,
+   "weight": 0.2,
+   "what_works": [
+    "Unique, descriptive titles and meta descriptions on all 9 pages",
+    "Exactly one H1 per page",
+    "Self-referencing canonicals everywhere",
+    "Complete Open Graph and Twitter card markup on 7 of 9 pages",
+    "Clean, readable URLs and a sound flat architecture"
+   ],
+   "findings": [
+    {
+     "title": "Testimonial markup is duplicated in the DOM",
+     "severity": "Low",
+     "description": "A script at index.html:1053 does t.innerHTML += t.innerHTML on three tracks, so 10 testimonials render as 20 H3s with no aria-hidden on the clones.",
+     "recommendation": "Clone with aria-hidden=\"true\" on the duplicated set, or build the marquee with CSS only."
+    },
+    {
+     "title": "Contact page title is 19 characters",
+     "severity": "Low",
+     "description": "'Contact | Exera Ltd' wastes the most valuable on-page slot.",
+     "recommendation": "Use 'Contact Exera Ltd | Software Company in Ebene, Mauritius'."
+    },
+    {
+     "title": "Terms and privacy pages have no OG tags or structured data",
+     "severity": "Low",
+     "description": "Both lack Open Graph, Twitter cards and any JSON-LD.",
+     "recommendation": "Add minimal WebPage markup and OG tags."
+    },
+    {
+     "title": "Contact, terms and privacy drop the main navigation",
+     "severity": "Low",
+     "description": "These pages link only to home, each other and the homepage anchor, dead-ending visitors who land there.",
+     "recommendation": "Use the full nav and footer on every page."
+    }
+   ]
+  },
+  {
+   "name": "Schema / Structured Data",
+   "score": 60,
+   "weight": 0.1,
+   "what_works": [
+    "17 JSON-LD blocks, all parsing as valid JSON",
+    "Organization + ProfessionalService with complete address, geo, hours and contact point",
+    "Valid BreadcrumbList on all six inner pages",
+    "Correct @context and a coherent @id scheme on the homepage",
+    "Four sameAs profiles plus logo and image on the Organization"
+   ],
+   "findings": [
+    {
+     "title": "Self-serving AggregateRating and Review on two URLs",
+     "severity": "High",
+     "description": "home-4 and exrp-0 carry identical vendor-curated ratings for Exera's own product with no independent source. ratingCount is 3 while 2 Reviews are marked up and 10 testimonials are displayed. Neither Review has datePublished and one author is typed Organization.",
+     "recommendation": "Remove aggregateRating and review from both blocks. Re-add only from a named third-party source with a sourced count."
+    },
+    {
+     "title": "offers.price is '0' on a paid product",
+     "severity": "High",
+     "description": "EXRP markup declares price 0 MUR while the page sells fixed monthly pricing.",
+     "recommendation": "Remove the offers node until a real public price exists, then state it accurately."
+    },
+    {
+     "title": "FAQPage markup does not match visible content",
+     "severity": "High",
+     "description": "All nine questions are absent from the rendered page. Google's FAQPage documentation now redirects to a 'removing FAQ rich result' update note, so the markup also earns no rich result.",
+     "recommendation": "Publish the Q&A visibly; then either drop the FAQPage block or keep it knowing it is descriptive only."
+    },
+    {
+     "title": "EXRP is marked up as two separate entities",
+     "severity": "Medium",
+     "description": "SoftwareApplication appears on both / and /exrp/ with no @id and different descriptions.",
+     "recommendation": "Define it once on /exrp/ with an @id and reference that @id from the homepage."
+    },
+    {
+     "title": "Cross-page @id references do not resolve",
+     "severity": "Medium",
+     "description": "Blog publisher, team about and worksFor all point at an Organization node defined only on the homepage; Google parses each page independently.",
+     "recommendation": "Repeat a minimal inline Organization stub with logo on every page."
+    },
+    {
+     "title": "Opening hours are declared in schema but shown nowhere",
+     "severity": "Medium",
+     "description": "Mon-Fri 09:00-17:00 exists only in JSON-LD.",
+     "recommendation": "Publish the hours on the contact page or remove the property."
+    },
+    {
+     "title": "Terms and privacy carry no structured data",
+     "severity": "Low",
+     "description": "Both pages have zero JSON-LD.",
+     "recommendation": "Add minimal WebPage markup."
+    }
+   ]
+  },
+  {
+   "name": "Performance (CWV)",
+   "score": 88,
+   "weight": 0.1,
+   "what_works": [
+    "Lab LCP 236-756 ms desktop and 224-880 ms mobile across all 9 pages",
+    "Lab CLS 0.005 or lower everywhere; zero on mobile",
+    "No render-blocking scripts; Google Fonts loaded via preload with onload swap and a noscript fallback",
+    "Homepage 23 KB over the wire; CSS and JS inlined",
+    "Static assets cached 30 days; 18 of 22 homepage images lazy-loaded"
+   ],
+   "findings": [
+    {
+     "title": "No Cache-Control on HTML, so the CDN never caches",
+     "severity": "Medium",
+     "description": "x-hcdn-cache-status is DYNAMIC on every HTML response; homepage TTFB 549 ms versus 174-255 ms elsewhere.",
+     "recommendation": "Set a short public max-age with stale-while-revalidate for .html."
+    },
+    {
+     "title": "Client logos are 2-17x larger than displayed",
+     "severity": "Medium",
+     "description": "mr-salami.png is 206 KB at 768x471 for a 95x58 slot; patisserie-du-nord.jpg is 1389x1389 for 58x58; made-in-moris.svg is 49 KB at 30x30. The strip totals roughly 800 KB.",
+     "recommendation": "Re-export at 2x display size as WebP and run the SVG through SVGO; expect roughly 70 KB total."
+    },
+    {
+     "title": "No width or height attributes on any image",
+     "severity": "Low",
+     "description": "0 of 22 homepage images declare intrinsic dimensions. CSS currently reserves space so measured CLS stays near zero.",
+     "recommendation": "Add width/height or CSS aspect-ratio to every img."
+    },
+    {
+     "title": "INP was not measured and no field data exists",
+     "severity": "Info",
+     "description": "INP needs real interaction data; no CrUX or Search Console access was available.",
+     "recommendation": "Read the Search Console Core Web Vitals report and run PageSpeed Insights from a normal network."
+    }
+   ]
+  },
+  {
+   "name": "AI Search Readiness",
+   "score": 66,
+   "weight": 0.1,
+   "what_works": [
+    "A thorough llms.txt with pages, services, facts and contact",
+    "An index.md Markdown alternate plus working Accept: text/markdown content negotiation",
+    "A valid .well-known/mcp/server-card.json and guarded WebMCP navigator.modelContext registration",
+    "Rich entity schema naming the company, founders, address and services",
+    "robots.txt open to all crawlers with an explicit Content-Signal line"
+   ],
+   "findings": [
+    {
+     "title": "The nine best answers on the site are invisible to text extraction",
+     "severity": "Critical",
+     "description": "AI engines extract rendered text. The FAQ answers, the site's most quotable content, live only in JSON-LD.",
+     "recommendation": "Render them as visible text."
+    },
+    {
+     "title": "'What does EXRP cost?' has no extractable answer and the schema says it is free",
+     "severity": "Critical",
+     "description": "The highest-intent question an assistant will be asked about this product has no answer on the site and contradictory markup.",
+     "recommendation": "Publish pricing or an explicit pricing-model explanation."
+    },
+    {
+     "title": "The advertised MCP endpoint returns 404",
+     "severity": "Medium",
+     "description": "server-card.json declares endpoint https://exera.mu/mcp with streamable-http transport; the URL returns an HTML 404, so an agent trusting the card treats the server as broken.",
+     "recommendation": "Remove the endpoint and transport fields and correct the card description, or implement the endpoint."
+    },
+    {
+     "title": "ai-train=no is a stated wish with nothing enforcing it",
+     "severity": "Medium",
+     "description": "robots.txt has no per-crawler rules, so every AI crawler has full access while the Content-Signal line asks them not to train.",
+     "recommendation": "Decide deliberately: either accept signalling only, or add explicit User-agent blocks, accepting that blocking also removes the site from some AI answers."
+    },
+    {
+     "title": "Statistics are plentiful but unsourced and in places implausible",
+     "severity": "Medium",
+     "description": "About 25 numeric claims site-wide, none with a source, date or methodology, and zero outbound citations to any third party on any page. Several contradict each other (see the Content findings).",
+     "recommendation": "Date and source each figure, and add three to five outbound citations to sources the site already leans on implicitly: MRA e-invoicing guidance, the Association of Mauritian Manufacturers, SGS, Statistics Mauritius."
+    },
+    {
+     "title": "llms.txt and index.md are drifting from the live site",
+     "severity": "Medium",
+     "description": "index.md is dated 2026-10-30 while index.html changed 2026-11-24, and nothing keeps them in sync. Only the homepage has a Markdown alternate.",
+     "recommendation": "Generate them at build time and add an alternate for /exrp/ and the blog posts."
+    },
+    {
+     "title": "No tables anywhere, and the brand name collides with a cryptocurrency",
+     "severity": "Medium",
+     "description": "The module list, competitor comparison and industry list are all natural tables rendered as card grids; AI engines lift real tables near-verbatim. Separately, '(pronounced X-R-P)' collides with the XRP cryptocurrency, a genuine retrieval hazard. Sage and Zoho, the Mauritian SME incumbents, are absent from the comparison entirely.",
+     "recommendation": "Render the comparison as a real HTML table including Sage and Zoho, add 'EXRP ERP' to alternateName, and write 'EXRP, the cloud ERP by Exera Ltd' on first mention per page."
+    }
+   ]
+  },
+  {
+   "name": "Images",
+   "score": 62,
+   "weight": 0.05,
+   "what_works": [
+    "21 of 22 homepage images have meaningful alt text",
+    "18 of 22 are lazy-loaded, and the above-fold logo correctly is not",
+    "Modern formats already in use for several assets (WebP, SVG)"
+   ],
+   "findings": [
+    {
+     "title": "Severe oversizing across the client logo strip",
+     "severity": "Medium",
+     "description": "Roughly 800 KB of logos render at 58 px tall; overshoot ranges from 1.5x to 17x.",
+     "recommendation": "Re-export each at twice its displayed size in WebP."
+    },
+    {
+     "title": "No width or height attributes anywhere",
+     "severity": "Low",
+     "description": "0 of 22 images declare dimensions.",
+     "recommendation": "Add intrinsic dimensions to every img tag."
+    },
+    {
+     "title": "og-image.png is 214 KB",
+     "severity": "Low",
+     "description": "1200x630 PNG fetched only by social and chat scrapers.",
+     "recommendation": "Re-export under 100 KB."
+    },
+    {
+     "title": "One Made in Moris badge has an empty alt on /exrp/",
+     "severity": "Low",
+     "description": "The same image carries real alt text in two other places, suggesting the empty alt was unintentional.",
+     "recommendation": "Decide deliberately whether that instance is decorative."
+    }
+   ]
+  }
+ ],
+ "action_plan": {
+  "phases": [
+   {
+    "name": "Phase 1: Critical Fixes",
+    "timeframe": "Week 1",
+    "items": [
+     "Publish the nine FAQ answers as visible page content",
+     "Remove aggregateRating and review from both SoftwareApplication blocks",
+     "Remove the offers.price '0' node from the EXRP markup",
+     "Fix the '7 countries' and unqualified '10+ Years' claims everywhere they appear",
+     "Add the www and /index.html 301 redirects",
+     "Delete the Zone.Identifier files, .vscode, _headers and 'honeycomb not fixed.png'; block the patterns in .htaccess",
+     "Add noindex to /optimumline/privacy-policy.html or move it off the domain"
+    ]
+   },
+   {
+    "name": "Phase 2: High-Impact Improvements",
+    "timeframe": "Weeks 2-3",
+    "items": [
+     "Publish pricing, or an explicit explanation of how pricing works",
+     "Add the five security headers and HTML Cache-Control",
+     "Fix the malformed Link header and scope the index.md alternate to the homepage",
+     "Fix or remove the advertised /mcp endpoint in the server card",
+     "Re-export the client logos and og-image; add width and height to every img",
+     "Add named author bylines and founder credentials with profile links",
+     "Rewrite the four over-length meta descriptions and the contact page title",
+     "Restore the full navigation on contact, terms and privacy"
+    ]
+   },
+   {
+    "name": "Phase 3: Content & Authority",
+    "timeframe": "Month 2",
+    "items": [
+     "Build five service pages, one per service already in the OfferCatalog markup",
+     "Write four to six case studies for the named clients",
+     "Publish an MRA e-invoicing guide and a local payments/POS page",
+     "Add EXRP comparison pages against the named alternatives",
+     "Rebuild the contact page with hours, map, directions and a form",
+     "Ask existing clients for Google reviews on a steady cadence",
+     "Pursue client footer links, the Made in Moris directory and local business bodies"
+    ]
+   },
+   {
+    "name": "Phase 4: Monitoring & Iteration",
+    "timeframe": "Ongoing",
+    "items": [
+     "Verify fixes with the Rich Results Test and PageSpeed Insights after deploy",
+     "Generate sitemap lastmod and the Markdown alternates at build time",
+     "Watch Search Console coverage, Core Web Vitals and query data monthly",
+     "Re-audit quarterly, and after any redesign"
+    ]
+   }
+  ]
+ },
+ "artifacts": {
+  "findings_dir": "findings/",
+  "screenshots_dir": "screenshots/",
+  "raw_dir": "raw/"
+ }
+}
