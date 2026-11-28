@@ -1,6 +1,11 @@
 # robots.txt for Exera Ltd · https://exera.mu
-# Crawling is open. The Content-Signal line below states how our
-# content may be used (Cloudflare Content Signals Policy):
+#
+# Policy in one line: search engines and user-triggered AI assistants are
+# welcome; crawlers that exist only to collect training data are not.
+#
+# The Content-Signal line below states the same preference in machine-readable
+# form (Cloudflare Content Signals Policy). It is only a preference, so the
+# per-crawler rules further down are what actually enforce it.
 #   search    = yes  (may be used to build a search index)
 #   ai-input  = yes  (may be used to ground / answer with AI at query time)
 #   ai-train  = no   (may NOT be used to train AI models)
@@ -8,5 +13,73 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+
+# ---------------------------------------------------------------------------
+# Allowed: search and answer engines.
+# These send real readers and citations, and are listed explicitly so the
+# intent survives any future edit to the wildcard group above.
+# ---------------------------------------------------------------------------
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Google-Extended is deliberately left allowed. Unlike the crawlers below it is
+# two-sided: it governs Gemini training AND the grounding that lets Gemini cite
+# this site when someone asks about software or ERP in Mauritius. Blocking it
+# would cost real visibility, so the training preference above is not enforced
+# against Google. Remove this note and add a Disallow if that trade changes.
+
+# ---------------------------------------------------------------------------
+# Disallowed: training-only and bulk-collection crawlers.
+# None of these drive search traffic or AI citations. Blocking GPTBot does not
+# remove this site from ChatGPT Search (that is OAI-SearchBot, allowed above),
+# and blocking ClaudeBot does not remove it from Claude's search
+# (Claude-SearchBot, allowed above).
+# ---------------------------------------------------------------------------
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
 
 Sitemap: https://exera.mu/sitemap.xml
