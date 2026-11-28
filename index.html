@@ -119,7 +119,7 @@
             { "@type": "Question", "name": "What is EXRP?", "acceptedAnswer": { "@type": "Answer", "text": "EXRP is Exera's cloud-based ERP for startups and SMEs. It offers unlimited invoices, products, customers and transactions, fixed pricing with no hidden fees, and is fully MRA E-Invoicing compliant." } },
             { "@type": "Question", "name": "Does Exera build POS systems for shops in Mauritius?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. EXRP includes a point-of-sale module used by retail shops, and Exera also builds custom POS and inventory systems tailored to each business, from retail and food to optics and pharmacies." } },
             { "@type": "Question", "name": "Is EXRP MRA e-invoicing compliant?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. EXRP is fully MRA E-Invoicing compliant and Exera Ltd is listed on the Mauritius Revenue Authority's register of EBS solution providers (BRN C21180694), so your invoices meet MRA requirements." } },
-            { "@type": "Question", "name": "How much does custom software or EXRP cost?", "acceptedAnswer": { "@type": "Answer", "text": "EXRP uses fixed, transparent pricing with no hidden fees. Custom software is quoted per project after we understand your needs. Contact us on WhatsApp at +230 5944 0110 for a free quote." } },
+            { "@type": "Question", "name": "How much does custom software or EXRP cost?", "acceptedAnswer": { "@type": "Answer", "text": "EXRP is priced per module. Implementation is a one-off fee between Rs 1 and Rs 30,500 per module, and the subscription runs from Rs 1 to Rs 1,000 per user per month depending on the module, with core invoicing at Rs 1. Records are unlimited, so you pay per user rather than per invoice. Custom software is quoted per project after we understand your needs." } },
             { "@type": "Question", "name": "How can I contact Exera?", "acceptedAnswer": { "@type": "Answer", "text": "The fastest way is WhatsApp or phone at +230 5944 0110. You can also email us, or use the contact page at https://exera.mu/contact.html." } }
         ]
     }
@@ -548,6 +548,10 @@
         .nav-logo, .foot img { width: auto; }
         .t-mim img, .mim-badge img { height: auto; }
 
+        /* Sticky nav offset so anchor links do not land under the header */
+        section[id], [id^="exrp-"] { scroll-margin-top: 105px; }
+        @media (max-width: 760px) { section[id] { scroll-margin-top: 92px; } }
+
         /* FAQ */
         #faq { padding: 5rem 0; }
         .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem 2.6rem; margin-top: 2.4rem; }
@@ -918,7 +922,7 @@
                     </div>
                     <div class="faq-item reveal">
                         <h3>How much does custom software or EXRP cost?</h3>
-                        <p>EXRP uses fixed, transparent pricing with no hidden fees. Custom software is quoted per project after we understand your needs. Contact us on WhatsApp at +230 5944 0110 for a free quote.</p>
+                        <p>EXRP is priced per module. Implementation is a one-off fee between Rs 1 and Rs 30,500 per module, and the subscription runs from Rs 1 to Rs 1,000 per user per month depending on the module, with core invoicing at Rs 1. Records are unlimited, so you pay per user rather than per invoice. See the <a href="/exrp/#pricing">EXRP pricing breakdown</a>. Custom software is quoted per project after we understand your needs.</p>
                     </div>
                     <div class="faq-item reveal">
                         <h3>How can I contact Exera?</h3>

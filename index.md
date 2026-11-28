@@ -53,7 +53,7 @@ Businesses across Mauritius and beyond, including Vallé Advenature Park, Manjoo
 
 **Is Exera's software Made in Moris certified?** Yes. Every product carries the Made in Moris label, certifying at least 80% local production, verified by SGS. Exera was named a Sustainability Champion in its Made in Moris cohort in 2025.
 
-**How much does custom software or EXRP cost?** EXRP uses fixed, transparent pricing with no hidden fees. Custom software is quoted per project after we understand your needs. Contact us on WhatsApp at +230 5944 0110 for a free quote.
+**How much does custom software or EXRP cost?** EXRP is priced per module: a one-off implementation fee of Rs 1 to Rs 30,500 per module, plus Rs 1 to Rs 1,000 per user per month depending on the module, with core invoicing at Rs 1. Records are unlimited, so you pay per user, not per invoice. Minimum term is 3 years, with 5% off annual payment. Custom software is quoted per project. Details: https://exera.mu/exrp/#pricing
 
 ## Contact
 

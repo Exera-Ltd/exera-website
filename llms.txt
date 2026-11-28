@@ -36,7 +36,8 @@ Primary contact is WhatsApp (+230 5944 0110). Fastest way to reach the team for 
 - Countries served: Mauritius, India, United States, France, Switzerland, Thailand, Turkey, China
 - Certification: Made in Moris (SGS verified, 80%+ local), Sustainability Champions 2025
 - Hosting: green, energy-efficient servers
-- EXRP: MRA E-Invoicing compliant, fixed pricing, unlimited records
+- EXRP: MRA E-Invoicing compliant, per-module pricing, unlimited records
+- EXRP pricing (https://exera.mu/exrp/#pricing): one-off implementation Rs 1 to Rs 30,500 per module; subscription Rs 1 to Rs 1,000 per user per month per module; core invoicing Rs 1; POS hardware bundle from Rs 20,000; minimum term 3 years; 5% discount on annual payment; prices rise 5% a year
 - Exera Ltd is listed on the MRA register of EBS (e-invoicing) solution providers, BRN C21180694, solution EXRP, since 2024: https://www.mra.mu/download/eInvoicing/EBSSolutionProviders.pdf
 - Opening hours: Monday to Friday, 09:00 to 17:00 Mauritius time (GMT+4)
 - Last reviewed: 2026-11-27

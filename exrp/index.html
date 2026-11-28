@@ -366,6 +366,26 @@
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .01ms !important; } html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; filter: none; } .cursor-ring { display: none; } }
     
         .nav-logo, .foot img, .chip img, .t-mim img, .comp-card img { width: auto; }
+
+        /* Sticky nav offset so anchor links do not land under the header */
+        section[id], [id^="exrp-"] { scroll-margin-top: 105px; }
+        @media (max-width: 760px) { section[id] { scroll-margin-top: 92px; } }
+
+        /* Pricing */
+        #pricing { padding: 5rem 0; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 2.6rem 0 2.2rem; }
+        .pr-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.9rem 1.7rem; box-shadow: var(--shadow-sm); }
+        .pr-card.accent { border-color: var(--green); }
+        .pr-card h3 { font-size: 1rem; font-weight: 700; margin: 0 0 .9rem; }
+        .pr-range { font-family: var(--fd); font-weight: 800; font-size: 1.85rem; line-height: 1.1; margin: 0; }
+        .pr-sub { font-size: .85rem; color: var(--ink-2); margin: .25rem 0 1rem; }
+        .pr-card p:last-child { margin: 0; font-size: .94rem; color: #3b4a42; line-height: 1.6; }
+        .pr-notes { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 2rem 1.9rem; box-shadow: var(--shadow-sm); }
+        .pr-notes h3 { font-size: 1rem; font-weight: 700; margin: 0 0 1rem; }
+        .pr-notes ul { margin: 0 0 1.3rem; padding-left: 1.1rem; }
+        .pr-notes li { margin-bottom: .6rem; font-size: .95rem; line-height: 1.6; color: #3b4a42; }
+        .pr-cta-line { font-size: .95rem; color: #3b4a42; margin: 0 0 1.2rem; }
+        @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } #pricing { padding: 3.5rem 0; } }
 </style>
     <script type="application/ld+json">
     {
@@ -390,6 +410,7 @@
                 <li><a href="../">Home</a></li>
                 <li><a href="#features">Features</a></li>
                 <li><a href="#modules">Modules</a></li>
+                <li><a href="#pricing">Pricing</a></li>
                 <li><a href="#analytics">Analytics</a></li>
                 <li><a href="#industries">Industries</a></li>
             </ul>
@@ -581,6 +602,51 @@
                     <div class="mod soon reveal" data-hot><span class="mbadge">Soon</span><div class="hexi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><h3>AI Insights</h3><span class="fn">Smart Automation</span></div>
                     <div class="mod soon reveal" data-hot><span class="mbadge">Soon</span><div class="hexi"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><h3>Mobile App</h3><span class="fn">On The Go</span></div>
                     <div class="mod soon reveal" data-hot><span class="mbadge">Soon</span><div class="hexi"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><h3>Payroll</h3><span class="fn">Staff Management</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing">
+            <div class="wrap">
+                <div class="head reveal">
+                    <div class="kicker">Pricing</div>
+                    <h2 class="h2">You pay only for <span class="serif grad-text">what you use.</span></h2>
+                    <p class="lead">EXRP is priced per module, not as one bundle. You choose the modules your business actually needs and pay for those alone.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="pr-card reveal">
+                        <h3>One-off implementation</h3>
+                        <p class="pr-range">Rs 1 &ndash; Rs 30,500</p>
+                        <p class="pr-sub">per module, charged once</p>
+                        <p>Covers setup, configuration and data migration for that module. The fee depends on which modules you select and how much tailoring each one needs.</p>
+                    </div>
+                    <div class="pr-card reveal">
+                        <h3>Monthly subscription</h3>
+                        <p class="pr-range">Rs 1 &ndash; Rs 1,000</p>
+                        <p class="pr-sub">per user, per month, per module</p>
+                        <p>A fixed monthly fee based on how many people use each module. Add users as you grow; there is no charge for the records they create.</p>
+                    </div>
+                    <div class="pr-card accent reveal">
+                        <h3>Invoicing</h3>
+                        <p class="pr-range">Rs 1</p>
+                        <p class="pr-sub">per user, per month</p>
+                        <p>Core invoicing is effectively free, with no hidden charge. MRA e-invoicing is a separate module for businesses that fall under the mandate.</p>
+                    </div>
+                </div>
+
+                <div class="pr-notes reveal">
+                    <h3>What else to know</h3>
+                    <ul>
+                        <li><strong>Unlimited records.</strong> Invoices, products, customers and transactions are not metered. You are charged per user, not per invoice.</li>
+                        <li><strong>Minimum term of 3 years</strong> on all plans, with a <strong>5% discount</strong> when you pay annually.</li>
+                        <li><strong>Prices rise by 5% a year.</strong> That increase covers the growing infrastructure your data needs as the business expands.</li>
+                        <li><strong>POS hardware is optional.</strong> A bundle with an 80mm thermal Bluetooth printer, 2D barcode scanner and cash drawer is available from Rs 20,000. For the tablet, any Android device with Bluetooth, Chrome and at least 4&nbsp;GB of RAM will do.</li>
+                        <li>Prices are subject to change at the discretion of Exera Ltd.</li>
+                    </ul>
+                    <p class="pr-cta-line">Tell us which parts of your business you want to run on EXRP and we will quote the exact figure, with no obligation.</p>
+                    <a class="btn btn-primary" href="https://wa.me/23059440110?text=Hi%20Exera%2C%20I%27d%20like%20a%20quote%20for%20EXRP" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
                 </div>
             </div>
         </section>
