@@ -54,6 +54,8 @@
         .cm { display:flex; align-items:center; gap:1rem; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.2rem; text-decoration:none; color:var(--ink); box-shadow:var(--shadow-sm); transition:transform .2s, border-color .2s; }
         .cm:hover { transform:translateY(-3px); border-color:var(--green); }
         .hours-note { margin:1.4rem 0 0; color:var(--ink-2); font-size:0.92rem; line-height:1.6; }
+        .cm.full { grid-column:1 / -1; }
+        @media (max-width:560px){ .cm.full { grid-column:auto; } }
         .cm .i { width:44px; height:44px; border-radius:12px; background:var(--mint); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
         .cm .i svg { width:21px; height:21px; fill:var(--green-d); }
         .cm b { font-family:var(--fd); font-weight:600; font-size:0.96rem; display:block; }
@@ -101,7 +103,7 @@
                 <span class="i"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg></span>
                 <div><b>Office</b><span>IconEbene, Ebene, Mauritius &middot; get directions</span></div>
             </a>
-            <div class="cm" style="cursor:default">
+            <div class="cm full" style="cursor:default">
                 <span class="i"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm1-13h-2v6l5 3 1-1.6-4-2.4V7z"/></svg></span>
                 <div><b>Opening hours</b><span>Monday to Friday, 09:00 to 17:00 (Mauritius time, GMT+4)</span></div>
             </div>

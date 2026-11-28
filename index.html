@@ -426,7 +426,8 @@
         .review .rt { color: var(--ink-2); font-size: 0.9rem; margin-bottom: 1.1rem; }
         .review .ra { display: flex; align-items: center; gap: 0.7rem; }
         .review .rav { width: 40px; height: 40px; border-radius: 12px; background: var(--grad); display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--fd); font-weight: 700; font-size: 0.8rem; }
-        .review .ra h3 { font-family: var(--fd); font-weight: 600; font-size: 0.9rem; }
+        .review .ra h3,
+        .review .ra .ra-name { font-family: var(--fd); font-weight: 600; font-size: 0.9rem; color: var(--ink); }
         .review .ra p { font-size: 0.76rem; color: var(--muted); }
 
         /* ---------------- Story ---------------- */
@@ -554,10 +555,13 @@
 
         /* FAQ */
         #faq { padding: 5rem 0; }
-        .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem 2.6rem; margin-top: 2.4rem; }
+        /* Column flow, not grid: grid rows align to the tallest cell, which left
+           ragged gaps between answers of different lengths. */
+        .faq-grid { column-count: 2; column-gap: 2.6rem; margin-top: 2.4rem; }
+        .faq-item { break-inside: avoid; page-break-inside: avoid; margin: 0 0 1.7rem; }
         .faq-item h3 { font-size: 1.05rem; font-weight: 700; margin: 0 0 .5rem; line-height: 1.35; }
         .faq-item p { margin: 0; color: #4a5568; line-height: 1.65; font-size: .96rem; }
-        @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; gap: 1.5rem; } #faq { padding: 3.5rem 0; } }
+        @media (max-width: 860px) { .faq-grid { column-count: 1; } .faq-item { margin-bottom: 1.5rem; } #faq { padding: 3.5rem 0; } }
 
         /* Skip link: visible once focused (WCAG 2.4.1) */
         .skip-link:focus { left: 16px !important; top: 16px; z-index: 9999; background: #0b1b2b; color: #fff;
@@ -1121,8 +1125,10 @@
                 const clone = t.cloneNode(true);
                 clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
                 clone.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(h => {
-                    const p = document.createElement('p');
-                    p.className = h.className; p.innerHTML = h.innerHTML; h.replaceWith(p);
+                    const d = document.createElement('div');
+                    d.className = (h.className ? h.className + ' ' : '') + 'ra-name';
+                    d.innerHTML = h.innerHTML;
+                    h.replaceWith(d);
                 });
                 while (clone.firstChild) {
                     const node = clone.firstChild;
