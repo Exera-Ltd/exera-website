@@ -47,7 +47,7 @@ Businesses across Mauritius and beyond, including Vallé Advenature Park, Manjoo
 
 **What is EXRP?** EXRP is Exera's cloud-based ERP for startups and SMEs. It offers unlimited invoices, products, customers and transactions, fixed pricing with no hidden fees, and is fully MRA E-Invoicing compliant.
 
-**Is EXRP MRA e-invoicing compliant?** Yes. EXRP is fully MRA E-Invoicing compliant and Exera is a registered EBS solution provider, so your invoices meet Mauritius Revenue Authority requirements.
+**Is EXRP MRA e-invoicing compliant?** Yes. EXRP is fully MRA E-Invoicing compliant and Exera Ltd is listed on the MRA register of EBS solution providers (BRN C21180694), so your invoices meet Mauritius Revenue Authority requirements.
 
 **Does Exera build POS systems for shops in Mauritius?** Yes. EXRP includes a point-of-sale module used by retail shops, and Exera also builds custom POS and inventory systems tailored to each business, from retail and food to optics and pharmacies.
 
