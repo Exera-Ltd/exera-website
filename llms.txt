@@ -12,6 +12,14 @@ Primary contact is WhatsApp (+230 5944 0110). Fastest way to reach the team for 
 - [Home (Markdown)](https://exera.mu/index.md): Token-efficient Markdown version of the homepage.
 - [EXRP: Cloud ERP](https://exera.mu/exrp/): EXRP cloud ERP for startups and SMEs. Unlimited invoices, products, customers and transactions. Fixed pricing, MRA E-Invoicing compliant, modules, analytics, payment and WhatsApp integration.
 - [Blog](https://exera.mu/blog/): Case studies and guides on software, ERP and running a business in Mauritius.
+- [Services](https://exera.mu/services/): Custom software, web applications, mobile apps, system integration and technology consulting.
+- [Custom software development](https://exera.mu/services/custom-software-development.html): Bespoke business systems built around an existing workflow.
+- [Web applications](https://exera.mu/services/web-applications.html): Portals, dashboards and internal browser-based tools.
+- [Mobile apps](https://exera.mu/services/mobile-apps.html): iOS and Android apps for work away from a desk.
+- [System integration](https://exera.mu/services/system-integration.html): Connecting systems a business already owns.
+- [Technology consulting](https://exera.mu/services/technology-consulting.html): Independent build, buy or fix advice.
+- [MRA e-invoicing guide](https://exera.mu/blog/mra-e-invoicing-mauritius-guide.html): Who must issue fiscalised invoices in Mauritius, the turnover deadlines, what an EBS is and how to register and on-board one. Cites MRA primary sources.
+- [EXRP vs Sage](https://exera.mu/exrp/exrp-vs-sage.html): Comparison of EXRP against Sage products sold in Mauritius, including MRA register scope and when Sage is the better choice.
 - [How Alfar Global replaced Salesforce with EXRP](https://exera.mu/blog/alfar-global-salesforce-to-exrp.html): Case study. A Mauritian cosmetics distributor moved off Salesforce to EXRP and cut software costs nearly in half.
 - [5 signs your Mauritian business has outgrown spreadsheets](https://exera.mu/blog/signs-your-business-needs-an-erp.html): When to move from spreadsheets to an ERP in Mauritius, including MRA e-invoicing.
 - [Team](https://exera.mu/team.html): Meet the founders, Bilaal Abdel Hassan and Naailah Aadilah Gunglee.
