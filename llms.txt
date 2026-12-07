@@ -12,8 +12,9 @@ Primary contact is WhatsApp (+230 5944 0110). Fastest way to reach the team for 
 - [Home (Markdown)](https://exera.mu/index.md): Token-efficient Markdown version of the homepage.
 - [EXRP: Cloud ERP](https://exera.mu/exrp/): EXRP cloud ERP for startups and SMEs. Unlimited invoices, products, customers and transactions. Fixed pricing, MRA E-Invoicing compliant, modules, analytics, payment and WhatsApp integration.
 - [Blog](https://exera.mu/blog/): Case studies and guides on software, ERP and running a business in Mauritius.
-- [Services](https://exera.mu/services/): Custom software, web applications, mobile apps, system integration and technology consulting.
+- [Services](https://exera.mu/services/): Custom software, websites, web applications, mobile apps, system integration and technology consulting.
 - [Custom software development](https://exera.mu/services/custom-software-development.html): Bespoke business systems built around an existing workflow.
+- [Websites](https://exera.mu/services/websites.html): Business and marketing sites, online stores and editable CMS or WordPress sites, built in Mauritius to load fast and rank on Google. Custom-coded or CMS.
 - [Web applications](https://exera.mu/services/web-applications.html): Portals, dashboards and internal browser-based tools.
 - [Mobile apps](https://exera.mu/services/mobile-apps.html): iOS and Android apps for work away from a desk.
 - [System integration](https://exera.mu/services/system-integration.html): Connecting systems a business already owns.
