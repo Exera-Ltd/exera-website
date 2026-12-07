@@ -813,6 +813,40 @@
             </div>
         </section>
 
+        <!-- Games -->
+        <style>
+            #games-teaser { padding: 1rem 0 2.5rem; }
+            .games-card { position: relative; overflow: hidden; background: linear-gradient(135deg, #efeaff 0%, #ffeaf3 100%); border: 1px solid rgba(124,108,242,0.18); border-radius: 28px; padding: 2.6rem; box-shadow: var(--shadow-sm); }
+            .games-card::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(244,92,156,0.18), transparent 70%); pointer-events: none; }
+            .games-tag { display: inline-flex; align-items: center; gap: .4rem; font-size: 0.8rem; font-weight: 700; color: #7c6cf2; background: #fff; border-radius: 999px; padding: .35rem .85rem; }
+            .games-h { font-family: var(--fd); font-weight: 800; font-size: clamp(1.5rem, 4vw, 2.15rem); letter-spacing: -0.6px; margin: 1rem 0 .55rem; color: var(--ink); line-height: 1.1; }
+            .games-h .gg { background: linear-gradient(90deg, #7c6cf2, #b26cf0 55%, #f45c9c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+            .games-d { color: #5a5570; max-width: 580px; font-size: 1rem; line-height: 1.65; }
+            .games-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.3rem 0 1.5rem; }
+            .gchip { background: #fff; border: 1px solid rgba(124,108,242,0.22); border-radius: 999px; padding: .42rem .9rem; font-size: 0.85rem; font-weight: 600; color: #4b4470; }
+            .games-btn { display: inline-flex; align-items: center; gap: .5rem; background: linear-gradient(135deg, #7c6cf2, #f45c9c); color: #fff; border: none; box-shadow: 0 10px 24px rgba(124,108,242,0.3); }
+            .games-btn svg { width: 20px; height: 20px; }
+            .games-btn:hover { filter: brightness(1.06); transform: translateY(-2px); }
+        </style>
+        <section id="games-teaser">
+            <div class="wrap">
+                <div class="games-card reveal">
+                    <span class="games-tag">✦ Our own products</span>
+                    <h2 class="games-h">We build for the <span class="gg">fun of it</span> too.</h2>
+                    <p class="games-d">Exera Games is our own hub of quick brain games, designed and built from scratch right here in Mauritius. Install it like an app, no store needed, and challenge your friends. We do not just build software for clients, we ship our own.</p>
+                    <div class="games-chips">
+                        <span class="gchip">Ring Pop</span>
+                        <span class="gchip">Floatex</span>
+                        <span class="gchip">Installable PWA</span>
+                        <span class="gchip">Made in Mauritius</span>
+                    </div>
+                    <a href="https://games.exera.mu/" target="_blank" rel="noopener" class="btn games-btn" data-hot>Play Exera Games
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- Clients -->
         <section id="clients">
             <div class="wrap">
@@ -995,6 +1029,7 @@
             <div class="foot-links">
                 <a href="/contact.html">Contact</a>
                 <a href="/exrp/">EXRP</a>
+                <a href="https://games.exera.mu/" target="_blank" rel="noopener">Games</a>
                 <a href="/blog/">Blog</a>
                 <a href="/team.html">Team</a>
                 <a href="/terms.html">Terms</a>
