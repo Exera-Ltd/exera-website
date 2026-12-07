@@ -99,3 +99,17 @@ footer a:hover { color: var(--green); }
     .nav-links { display: none; }
     nav .nav-in .nav-cta { display: inline-block; }
 }
+
+/* Tables: used by the comparison and compliance pages. AI answer engines
+   lift real tables near-verbatim, so these are deliberately semantic. */
+.tbl-wrap { overflow-x: auto; margin: 1.8rem 0; -webkit-overflow-scrolling: touch; }
+article table { border-collapse: collapse; width: 100%; font-size: 0.93rem; min-width: 540px; }
+article table caption { text-align: left; font-size: 0.86rem; color: var(--ink-2); margin-bottom: 0.6rem; }
+article th, article td { text-align: left; padding: 0.72rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+article thead th { font-family: var(--fd); font-weight: 700; font-size: 0.86rem; background: rgba(9,121,146,0.06); border-bottom: 2px solid rgba(9,121,146,0.2); }
+article tbody tr:last-child td { border-bottom: none; }
+article td strong { font-weight: 600; }
+.note { background: rgba(9,121,146,0.05); border-left: 3px solid var(--green, #0E93A8); padding: 1rem 1.2rem; border-radius: 0 12px 12px 0; margin: 1.6rem 0; font-size: 0.95rem; }
+.note p:last-child { margin-bottom: 0; }
+.src { font-size: 0.85rem; color: var(--ink-2); margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.src a { word-break: break-word; }
