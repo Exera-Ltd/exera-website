@@ -671,14 +671,14 @@
                     </a>
                 </div>
                 <div class="astats">
-                    <div class="astat reveal"><div class="av">99%</div><div class="al">Uptime</div><div class="ac">Guaranteed SLA</div></div>
-                    <div class="astat reveal"><div class="av">4.8k+</div><div class="al">EXRP Users</div><div class="ac">Growing daily</div></div>
-                    <div class="astat reveal"><div class="av">1.6M+</div><div class="al">Total Transactions</div><div class="ac">And counting</div></div>
-                    <div class="astat reveal"><div class="av">11.5k+</div><div class="al">Invoices Issued</div><div class="ac">Across all instances</div></div>
-                    <div class="astat reveal"><div class="av">14.4k+</div><div class="al">Hours On EXRP</div><div class="ac">Active usage</div></div>
-                    <div class="astat reveal"><div class="av">2</div><div class="al">Incidents Resolved</div><div class="ac">0 major / 2 minor</div></div>
-                    <div class="astat reveal"><div class="av">6</div><div class="al">Instances Deployed</div><div class="ac">+100% growth</div></div>
-                    <div class="astat reveal"><div class="av">Rs 2.98M</div><div class="al">Dec 2024 Transactions</div><div class="ac">Peak month</div></div>
+                    <div class="astat reveal"><div class="av" data-fs="instances">13</div><div class="al">Instances Deployed</div><div class="ac">Live &amp; answering</div></div>
+                    <div class="astat reveal"><div class="av" data-fs="uptime_display">100.0%</div><div class="al">Uptime</div><div class="ac" data-fs="uptime_note">13 of 13 instances answering</div></div>
+                    <div class="astat reveal"><div class="av" data-fs="app_users_display">5.4k+</div><div class="al">App Users</div><div class="ac">Using EXRP-powered apps</div></div>
+                    <div class="astat reveal"><div class="av" data-fs="clients_display">12.0k+</div><div class="al">Clients</div><div class="ac">Customer records managed</div></div>
+                    <div class="astat reveal"><div class="av" data-fs="invoices_display">84.6k+</div><div class="al">Invoices Issued</div><div class="ac">Across all instances</div></div>
+                    <div class="astat reveal"><div class="av" data-fs="value_display">Rs 204.8M+</div><div class="al">Transaction Value</div><div class="ac">Processed to date</div></div>
+                    <div class="astat reveal"><div class="av" data-fs="hours_display">10.9k+</div><div class="al">Hours On EXRP</div><div class="ac">Active usage</div></div>
+                    <div class="astat reveal"><div class="av" data-fs="avg_transaction_display">Rs 2.4k+</div><div class="al">Avg Transaction</div><div class="ac">Across the fleet</div></div>
                 </div>
                 <div class="arow">
                     <div class="acard reveal">
@@ -697,9 +697,9 @@
                     <div class="acard reveal">
                         <h3>Environmental Impact</h3>
                         <div class="impact">
-                            <div class="imp"><span class="ii"><svg viewBox="0 0 24 24"><path d="M12 22v-7m0 0c-4 0-7-3-7-7 0-3 2-5 5-6 1-2 3-3 5-3s4 1 5 3c3 1 5 3 5 6 0 4-3 7-7 7h-6z"/></svg></span><div><b>10</b><span>Trees planted</span></div></div>
-                            <div class="imp"><span class="ii"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5" ry="4"/><path d="M12 10V4M9 6l3-2 3 2M7 13c-2 0-4-1-4-3 2 0 4 1 4 3zm10 0c2 0 4-1 4-3-2 0-4 1-4 3z"/></svg></span><div><b>200+</b><span>Bees saved</span></div></div>
-                            <div class="imp"><span class="ii"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></span><div><b>302g</b><span>CO2 offset</span></div></div>
+                            <div class="imp"><span class="ii"><svg viewBox="0 0 24 24"><path d="M12 22v-7m0 0c-4 0-7-3-7-7 0-3 2-5 5-6 1-2 3-3 5-3s4 1 5 3c3 1 5 3 5 6 0 4-3 7-7 7h-6z"/></svg></span><div><b data-fs="trees_planted">10</b><span>Trees planted</span></div></div>
+                            <div class="imp"><span class="ii"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5" ry="4"/><path d="M12 10V4M9 6l3-2 3 2M7 13c-2 0-4-1-4-3 2 0 4 1 4 3zm10 0c2 0 4-1 4-3-2 0-4 1-4 3z"/></svg></span><div><b data-fs="bees_saved">200</b><span>Bees saved</span></div></div>
+                            <div class="imp"><span class="ii"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></span><div><b data-fs="co2_display">127.1 kg</b><span>CO&#8322; accounted for</span></div></div>
                         </div>
                     </div>
                 </div>
@@ -903,6 +903,26 @@
             document.querySelectorAll('[data-hot]').forEach(el => { el.addEventListener('mouseenter', () => ring.classList.add('hot')); el.addEventListener('mouseleave', () => ring.classList.remove('hot')); });
         }
     </script>
+    <!-- Live analytics: fills the stat tiles and environmental figures from the EXRP fleet
+         dashboard. If the API is unreachable (or cross-origin access is not yet enabled on
+         analytics.exrp.mu), the baked-in values stay as a graceful fallback. -->
+    <script>
+    (function () {
+        fetch('https://analytics.exrp.mu/api/fleet/summary/', { headers: { Accept: 'application/json' } })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d || !d.display) return;
+                var disp = d.display;
+                document.querySelectorAll('[data-fs]').forEach(function (el) {
+                    var v = disp[el.getAttribute('data-fs')];
+                    if (v === undefined || v === null || v === '') return;
+                    el.textContent = v;
+                });
+            })
+            .catch(function () { /* keep the fallback values already in the markup */ });
+    })();
+    </script>
+
     <!-- Metricool tracking -->
     <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"ee5a923eb4874e1da8cb591eedaa6dd2"})});</script>
 </body>
