@@ -743,6 +743,62 @@
             </div>
         </section>
 
+        <!-- Exera Security -->
+        <style>
+            #security-teaser { padding: 2rem 0 2.6rem; }
+            .sec-card { position: relative; overflow: hidden; border-radius: 30px; padding: 3rem; background: radial-gradient(130% 120% at 86% 0%, #114049 0%, #0C1A13 58%); color: #fff; box-shadow: var(--shadow); display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.4rem; align-items: center; }
+            .sec-badge { display: inline-flex; align-items: center; gap: .45rem; font-size: 0.76rem; font-weight: 700; letter-spacing: .3px; color: #04221a; background: var(--brand-l); border-radius: 999px; padding: .36rem .85rem; }
+            .sec-h { font-family: var(--fd); font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.45rem); line-height: 1.08; letter-spacing: -1px; margin: 1rem 0 .75rem; }
+            .sec-h .gg { background: linear-gradient(90deg, #3ddc84, #17B0C7 55%, #4d8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+            .sec-d { color: #b7cbc1; font-size: 1rem; line-height: 1.62; max-width: 490px; }
+            .sec-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 1.6rem; }
+            .sec-chip { display: inline-flex; align-items: center; gap: .4rem; font-size: 0.82rem; font-weight: 600; color: #dcebe4; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: .4rem .85rem; }
+            .sec-chip svg { width: 14px; height: 14px; stroke: var(--brand-l); fill: none; stroke-width: 2.6; }
+            .sec-btn { display: inline-flex; align-items: center; gap: .5rem; background: linear-gradient(135deg, #3ddc84, #17B0C7); color: #04221a; font-weight: 700; border: none; box-shadow: 0 12px 28px rgba(23,176,199,0.3); }
+            .sec-btn svg { width: 20px; height: 20px; }
+            .sec-note { margin-top: 1rem; font-size: 0.8rem; color: #8aa89c; }
+            .term { background: #081318; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 50px -20px rgba(0,0,0,0.6); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86rem; }
+            .term-bar { display: flex; align-items: center; gap: .4rem; padding: .7rem .9rem; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.08); }
+            .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+            .term-bar .t { margin-left: .6rem; color: #6b8a7f; font-size: 0.74rem; }
+            .term-body { padding: 1.1rem 1.2rem; line-height: 1.9; color: #cfe0d8; }
+            .term-body .cmd { color: #fff; margin-bottom: .2rem; } .term-body .cmd b { color: var(--brand-l); font-weight: 400; }
+            .term-body .ok::before { content: "\2713  "; color: #3ddc84; }
+            .term-body .bad::before { content: "\2717  "; color: #ff6b6b; }
+            .term-body .bad { color: #ffd4d4; }
+            @media (max-width: 860px) { .sec-card { grid-template-columns: 1fr; padding: 2.1rem; gap: 1.7rem; } }
+        </style>
+        <section id="security-teaser">
+            <div class="wrap">
+                <div class="sec-card reveal">
+                    <div class="sec-copy">
+                        <span class="sec-badge">&#10022; Just launched &middot; Exera Security</span>
+                        <h2 class="sec-h">Built with AI? <span class="gg">See what attackers see first.</span></h2>
+                        <p class="sec-d">Exera Security checks the mistakes AI-built apps make most: exposed keys, open databases and missing access checks. It looks at your live site, your backend and your code, and gives a plain fix for every finding.</p>
+                        <div class="sec-chips">
+                            <span class="sec-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Free website check</span>
+                            <span class="sec-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Owner-verified deep check</span>
+                            <span class="sec-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Local code scanner</span>
+                        </div>
+                        <a href="https://security.exera.mu/" target="_blank" rel="noopener" class="btn sec-btn" data-hot>Run a free check
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                        <p class="sec-note">Passive scan, about 30 seconds. Your code never leaves your machine. Made in Moris.</p>
+                    </div>
+                    <div class="term" aria-hidden="true">
+                        <div class="term-bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span class="t">exera security</span></div>
+                        <div class="term-body">
+                            <div class="cmd">$ exera check <b>yourapp.com</b></div>
+                            <div class="ok">HTTPS, certificate, HSTS</div>
+                            <div class="bad">Stripe secret key in /assets/index.js</div>
+                            <div class="ok">No public source maps</div>
+                            <div class="bad">DMARC missing: e-mail can be spoofed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Green servers -->
         <section id="green">
             <div class="wrap">
@@ -1039,7 +1095,7 @@
             <div class="foot-links">
                 <a href="/contact.html">Contact</a>
                 <a href="/exrp/">EXRP</a>
-                <a href="https://games.exera.mu/" target="_blank" rel="noopener">Games</a>
+                <a href="https://games.exera.mu/" target="_blank" rel="noopener">Games</a><a href="https://security.exera.mu/" target="_blank" rel="noopener">Security</a>
                 <a href="/blog/">Blog</a>
                 <a href="/team.html">Team</a>
                 <a href="/terms.html">Terms</a>

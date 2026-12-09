@@ -1,6 +1,6 @@
 # Exera Ltd
 
-> Exera Ltd is a Mauritian software company (founded 2021) that builds tailor-made software: custom apps, websites, web, mobile, the EXRP cloud ERP, and its own consumer games (Exera Games). Made in Moris certified, green-hosted, serving clients in 8+ countries. Its founders bring 10+ years of combined software experience across companies and countries.
+> Exera Ltd is a Mauritian software company (founded 2021) that builds tailor-made software: custom apps, websites, web, mobile, the EXRP cloud ERP, its own consumer games (Exera Games) and Exera Security (security checks for AI-built apps). Made in Moris certified, green-hosted, serving clients in 8+ countries. Its founders bring 10+ years of combined software experience across companies and countries.
 
 Exera comes on site, learns how a business really works, and builds software around it. All products are Made in Moris certified (80%+ local production, SGS verified) and run on clean, energy-efficient "green" servers. Exera was named a Sustainability Champion in its Made in Moris cohort (2025).
 
@@ -12,6 +12,7 @@ Primary contact is WhatsApp (+230 5944 0110). Fastest way to reach the team for 
 - [Home (Markdown)](https://exera.mu/index.md): Token-efficient Markdown version of the homepage.
 - [EXRP: Cloud ERP](https://exera.mu/exrp/): EXRP cloud ERP for startups and SMEs. Unlimited invoices, products, customers and transactions. Fixed pricing, MRA E-Invoicing compliant, modules, analytics, payment and WhatsApp integration.
 - [Exera Games](https://games.exera.mu/): Exera's own hub of browser-based brain games, built in-house in Mauritius and installable as a PWA. Play solo or challenge friends. A separate site from exera.mu.
+- [Exera Security](https://security.exera.mu/): Security checks for web apps built with AI. A free passive website check (exposed keys, source maps, headers, e-mail spoofing), an owner-verified deep check (open Supabase/Firebase data, exposed .env, admin panels) and a local code scanner that never uploads your code. A separate site from exera.mu.
 - [Blog](https://exera.mu/blog/): Case studies and guides on software, ERP and running a business in Mauritius.
 - [Services](https://exera.mu/services/): Custom software, websites, web applications, mobile apps, system integration and technology consulting.
 - [Custom software development](https://exera.mu/services/custom-software-development.html): Bespoke business systems built around an existing workflow.
@@ -50,7 +51,7 @@ Primary contact is WhatsApp (+230 5944 0110). Fastest way to reach the team for 
 - EXRP pricing (https://exera.mu/exrp/#pricing): one-off implementation Rs 1 to Rs 30,500 per module; subscription Rs 1 to Rs 1,000 per user per month per module; core invoicing Rs 1; POS hardware bundle from Rs 20,000; minimum term 3 years; 5% discount on annual payment; prices rise 5% a year
 - Exera Ltd is listed on the MRA register of EBS (e-invoicing) solution providers, BRN C21180694, solution EXRP, since 2024: https://www.mra.mu/download/eInvoicing/EBSSolutionProviders.pdf
 - Opening hours: Monday to Friday, 09:00 to 17:00 Mauritius time (GMT+4)
-- Last reviewed: 2026-12-07
+- Last reviewed: 2026-12-09
 
 ## Contact
 
