@@ -259,7 +259,7 @@
         .acard { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.8rem; box-shadow: var(--shadow-sm); }
         .acard h3 { font-family: var(--fd); font-weight: 700; font-size: 1.15rem; margin-bottom: 1.2rem; }
         .pie-wrap { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
-        .pie { width: 150px; height: 150px; border-radius: 50%; flex-shrink: 0; background: conic-gradient(#097992 0 36.4%, #0E8FA6 36.4% 54.6%, #2E6BF0 54.6% 72.8%, #05B36A 72.8% 91%, #C7A500 91% 100%); position: relative; }
+        .pie { width: 150px; height: 150px; border-radius: 50%; flex-shrink: 0; background: conic-gradient(#097992 0 16.67%, #0E8FA6 16.67% 33.33%, #2E6BF0 33.33% 50%, #05B36A 50% 66.67%, #C7A500 66.67% 83.33%, #17B0C7 83.33% 100%); position: relative; }
         .pie::after { content: ''; position: absolute; inset: 26%; background: var(--card); border-radius: 50%; }
         .legend { display: grid; gap: 0.5rem; flex: 1; min-width: 160px; }
         .lg { display: flex; align-items: center; gap: 0.5rem; font-size: 0.86rem; }
@@ -686,13 +686,14 @@
                     <div class="acard reveal">
                         <h3>Business Diversity</h3>
                         <div class="pie-wrap">
-                            <div class="pie"></div>
-                            <div class="legend">
-                                <div class="lg"><span class="d" style="background:#097992"></span>Cosmetics<span class="p">36.4%</span></div>
-                                <div class="lg"><span class="d" style="background:#0E8FA6"></span>Foods<span class="p">18.2%</span></div>
-                                <div class="lg"><span class="d" style="background:#2E6BF0"></span>Clothing<span class="p">18.2%</span></div>
-                                <div class="lg"><span class="d" style="background:#05B36A"></span>Fishing<span class="p">18.2%</span></div>
-                                <div class="lg"><span class="d" style="background:#C7A500"></span>Service<span class="p">9.1%</span></div>
+                            <div class="pie" id="bizPie"></div>
+                            <div class="legend" id="bizLegend">
+                                <div class="lg"><span class="d" style="background:#097992"></span>Childrens Products<span class="p">16.7%</span></div>
+                                <div class="lg"><span class="d" style="background:#0E8FA6"></span>Cosmetics<span class="p">16.7%</span></div>
+                                <div class="lg"><span class="d" style="background:#2E6BF0"></span>Eyecare and Optical<span class="p">16.7%</span></div>
+                                <div class="lg"><span class="d" style="background:#05B36A"></span>Fashion and Clothing<span class="p">16.7%</span></div>
+                                <div class="lg"><span class="d" style="background:#C7A500"></span>Fishing and Outdoor<span class="p">16.7%</span></div>
+                                <div class="lg"><span class="d" style="background:#17B0C7"></span>Retail<span class="p">16.7%</span></div>
                             </div>
                         </div>
                     </div>
@@ -920,6 +921,26 @@
                     if (v === undefined || v === null || v === '') return;
                     el.textContent = v;
                 });
+                // Business Diversity pie + legend, rebuilt from the live industry mix
+                var mix = disp.mix;
+                var pie = document.getElementById('bizPie');
+                var legend = document.getElementById('bizLegend');
+                if (pie && legend && Array.isArray(mix) && mix.length) {
+                    var colors = ['#097992', '#0E8FA6', '#2E6BF0', '#05B36A', '#C7A500', '#17B0C7', '#e0558b', '#8a63d2'];
+                    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+                    var total = mix.reduce(function (s, m) { return s + (Number(m.pct) || 0); }, 0) || 100;
+                    var acc = 0, stops = [], rows = [];
+                    mix.forEach(function (m, i) {
+                        var c = colors[i % colors.length];
+                        var start = acc;
+                        var end = (i === mix.length - 1) ? 100 : acc + (Number(m.pct) || 0) / total * 100;
+                        acc = end;
+                        stops.push(c + ' ' + start.toFixed(2) + '% ' + end.toFixed(2) + '%');
+                        rows.push('<div class="lg"><span class="d" style="background:' + c + '"></span>' + esc(m.label) + '<span class="p">' + esc(m.pct) + '%</span></div>');
+                    });
+                    pie.style.background = 'conic-gradient(' + stops.join(', ') + ')';
+                    legend.innerHTML = rows.join('');
+                }
             })
             .catch(function () { /* keep the fallback values already in the markup */ });
     })();
